@@ -245,3 +245,8 @@ BC2 builds on a great deal of prior work, and we are grateful to the people and 
 - **[ProteinMPNN](https://github.com/dauparas/ProteinMPNN)** (Justas Dauparas) — used for sequence redesign.
 - **[HyperMPNN](https://github.com/meilerlab/HyperMPNN)** — the "positive" design weights are taken from the MeilerLab GitHub repository.
 - Special thanks to **Lennart Nickel** (Correia group).
+
+## Citation (temporary)
+```
+Tredese, L., Mäeots, M.-E., Chernova, E., Dernič, J., Schärrer, T., & Pacesa, M. (2026). BindCraft2 [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24438235
+```
