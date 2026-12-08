@@ -125,9 +125,10 @@ bindcraft="$(dirname "$python")/bindcraft"
 if [[ $fetch_weights == 1 ]]; then "$bindcraft" fetch-weights; fi
 "$bindcraft" --help > /dev/null
 
-# pip, conda and uv all report success for an environment that is missing a module, and a campaign
-# is where that otherwise surfaces, so every module and every checkpoint is named here instead.
-if ! "$python" -m bindcraft.selfcheck "$accelerator"; then
+# Check the installed modules and the checkpoints this install should carry.
+selfcheck_args=("$accelerator")
+if [[ $fetch_weights == 0 ]]; then selfcheck_args+=(--shipped-only); fi
+if ! "$python" -m bindcraft.selfcheck "${selfcheck_args[@]}"; then
   echo "bindcraft: the installation is incomplete, see above" >&2
   exit 1
 fi
